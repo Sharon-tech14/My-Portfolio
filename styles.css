@@ -1,0 +1,251 @@
+/* GLOBAL STYLES */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Inter", sans-serif;
+  scroll-behavior: smooth;
+}
+
+body {
+  background: #f7f7f7; /* soft neutral base */
+  color: #222222;
+  line-height: 1.6;
+}
+
+/* NAVBAR */
+nav {
+  position: sticky;
+  top: 0;
+  width: 100%;
+  background: #ffffffcc; /* slightly transparent */
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 10%;
+  box-shadow: 0 2px 15px rgba(0, 0, 0, 0.08);
+  backdrop-filter: blur(8px);
+  z-index: 1000;
+}
+
+nav a {
+  text-decoration: none;
+  color: #222222;
+  margin-left: 25px;
+  font-weight: 500;
+  transition: 0.3s;
+}
+
+nav a:hover,
+nav a.active {
+  color: #88422c; /* brown accent */
+  font-weight: 600;
+  transform: scale(1.05);
+}
+
+/* HERO SECTION */
+.hero {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 50px 10%;
+  max-width: 1200px;
+  margin: auto;
+  gap: 40px;
+  background: linear-gradient(
+    to right,
+    #88422caa,
+    #ffffffaa
+  ); /* brown + soft neutral */
+  border-radius: 20px;
+}
+
+.hero-text h1 {
+  font-size: 3.5rem;
+  font-weight: 700;
+  color: #222222;
+}
+
+.hero-text p {
+  margin: 20px 0;
+  font-size: 1.2rem;
+  max-width: 400px;
+  opacity: 0.9;
+  color: #333333;
+}
+
+.btn {
+  display: inline-block;
+  padding: 12px 30px;
+  background: linear-gradient(90deg, #88422c, #aa6644);
+  color: #fff;
+  text-decoration: none;
+  border-radius: 8px;
+  transition: 0.3s ease;
+}
+
+.btn:hover {
+  opacity: 0.9;
+  transform: scale(1.05);
+}
+
+.hero-img img {
+  width: 250px;
+  height: 250px;
+  object-fit: cover;
+  border-radius: 20px;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.1);
+}
+
+.hero-img img:hover {
+  transform: scale(1.05);
+}
+
+/* SECTIONS */
+section {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: all 0.7s ease-in-out;
+  padding: 90px 10%;
+}
+
+section.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Section headings */
+.projects h2,
+.about h2,
+.skills h2,
+.contact h2 {
+  font-size: 2.6rem;
+  margin-bottom: 30px;
+  color: #88422c; /* brown accent */
+}
+
+/* Alternate section backgrounds */
+section:nth-child(even) {
+  background: #ffffff;
+  border-radius: 12px;
+  margin: 20px 0;
+  padding: 80px 10%;
+}
+
+/* PROJECT GRID */
+.project-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 25px;
+}
+
+.project-card {
+  background: #fdfdfd;
+  border-radius: 16px;
+  padding: 20px;
+  box-shadow: 0 6px 25px rgba(0, 0, 0, 0.08);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.project-card:hover {
+  transform: translateY(-8px) scale(1.03);
+  box-shadow: 0 14px 35px rgba(0, 0, 0, 0.15);
+}
+
+.project-card img {
+  width: 100%;
+  border-radius: 12px;
+  margin-bottom: 15px;
+  object-fit: cover;
+}
+
+.project-card h3 {
+  margin: 10px 0;
+  color: #88422c;
+}
+
+.project-card p {
+  font-size: 0.95rem;
+  margin-bottom: 15px;
+}
+
+.project-card .links a {
+  padding: 8px 16px;
+  border-radius: 6px;
+  border: 1px solid #88422c;
+  color: #222222;
+  text-decoration: none;
+  font-size: 0.95rem;
+  margin-right: 10px;
+  transition: 0.3s ease;
+}
+
+.project-card .links a:hover {
+  background: #88422c;
+  color: #fff;
+}
+
+/* Highlight AI Poem Generator */
+.project-card:nth-child(3) {
+  border: 2px solid #aa6644;
+}
+
+.project-card:nth-child(3):hover {
+  transform: translateY(-10px) scale(1.05);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.18);
+  border-color: #88422c;
+}
+
+/* SKILLS LIST */
+.skills ul {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+.skills li {
+  background: #e0c9b8;
+  padding: 10px 18px;
+  border-radius: 8px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+}
+
+/* CONTACT */
+.contact a {
+  color: #88422c;
+  text-decoration: none;
+  transition: 0.3s;
+}
+
+.contact a:hover {
+  opacity: 0.8;
+}
+
+/* MOBILE RESPONSIVENESS */
+@media (max-width: 768px) {
+  .hero {
+    flex-direction: column;
+    text-align: center;
+    padding: 60px 5%;
+  }
+
+  .hero-img img {
+    width: 220px;
+    height: 220px;
+    margin-top: 30px;
+  }
+
+  section {
+    padding: 70px 5%;
+  }
+
+  nav {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  nav a {
+    margin: 10px 0;
+  }
+}
